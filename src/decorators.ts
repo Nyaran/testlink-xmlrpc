@@ -2,12 +2,12 @@ type MandatoryFieldArg = string[] | Record<string, string[]>[]
 type MandatoryFieldArgDual = MandatoryFieldArg | (string | MandatoryFieldArg)[]
 
 export function MandatoryFields(mandatoryFields: MandatoryFieldArgDual) {
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	return (target: unknown, propertyKey: string, descriptor: PropertyDescriptor): any => {
-		const method = descriptor.value as () => void;
-		descriptor.value = function(options: Record<string, string>) {
-			_checkMandatoryFields(options, mandatoryFields);
-			return method.call(this, options); // eslint-disable-line @typescript-eslint/no-unsafe-return
+	//eslint-disable-next-line @typescript-eslint/no-explicit-any
+	return function actualDecorator(originalMethod: any, _: ClassMethodDecoratorContext) {
+		return function replacementMethod(options: any) { //eslint-disable-line @typescript-eslint/no-explicit-any
+			_checkMandatoryFields(options as Record<string, string>, mandatoryFields);
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-explicit-any
+			return (originalMethod as (o: any) => Promise<unknown>).call(this, options);
 		};
 	};
 }

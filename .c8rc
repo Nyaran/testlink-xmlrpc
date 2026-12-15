@@ -1,14 +1,15 @@
 {
   "all": true,
   "include": [
-	"src/**"
+    "src/**"
   ],
   "exclude": [
 	"src/types/**"
   ],
-  "report-dir": "./coverage",
+  "report-dir": "./reports/coverage",
   "reporter": [
-	"text",
-	"lcov"
-  ]
+    "text",
+    "lcov"
+  ],
+  "exclude-after-remap": true
 }

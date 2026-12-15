@@ -4,8 +4,8 @@ module.exports = {
 	diff: true,
 	extension: ['ts', 'js'],
 	package: './package.json',
-	loader: 'ts-node/esm',
 	ui: 'bdd',
+	import: 'tsx',
 	recursive: true,
 	'watch-files': [
 		'src/**/*.js',
@@ -14,6 +14,6 @@ module.exports = {
 		'test/**/*.ts',
 	],
 	timeout: os.type() === 'Windows_NT' ? 10_000 : 5_000,
-	reporter: 'mocha-junit-reporter',
-	reporterOptions: ['mochaFile=./reports/junit.xml']
+	reporter: 'mocha-multi-reporters',
+	reporterOptions: 'configFile=.mocharc-reporters.json',
 };
