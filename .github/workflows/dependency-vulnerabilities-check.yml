@@ -15,6 +15,7 @@ jobs:
     strategy:
       matrix:
         project-version: ['latest']
+        project-name: 'testlink-xmlrpc'
         # Add or remove versions as needed. Examples:
         # 'latest'       - the most recent version
         # '2.5.1'        - specific version
@@ -27,8 +28,8 @@ jobs:
         with:
           node-version: lts/*
 
-      - name: Install testlink-xmlrpc version ${{ matrix.project-version }} from npm
-        run: npm install testlink-xmlrpc@${{ matrix.project-version }}
+      - name: Install ${{ matrix.project-name }} version ${{ matrix.project-version }} from npm
+        run: npm install ${{ matrix.project-name }}@${{ matrix.project-version }}
 
       - name: Check for vulnerabilities
         id: audit
@@ -77,11 +78,11 @@ jobs:
               }
             }
 
-            const title = `🚨 Security Alert: Vulnerabilities Found in testlink-xmlrpc@${version}`;
+            const title = `🚨 Security Alert: Vulnerabilities Found in {name}@${version}`;
             const body = `
             ## Dependency Vulnerability Report
 
-            **Package:** testlink-xmlrpc@${version}
+            **Package:** {name}@${version}
             **Scan Date:** ${new Date().toISOString()}
 
             ### Summary
@@ -114,7 +115,7 @@ jobs:
 
             const existingIssue = issues.data.find(issue =>
               issue.title.includes('Security Alert') &&
-              issue.title.includes(`testlink-xmlrpc@${version}`)
+              issue.title.includes(`{name}@${version}`)
             );
 
             if (existingIssue) {
@@ -141,7 +142,7 @@ jobs:
       - name: Report clean status
         if: steps.parse.outputs.vulnerability_count == '0'
         run: |
-          echo "✅ No vulnerabilities found in testlink-xmlrpc@${{ matrix.project-version }}"
+          echo "✅ No vulnerabilities found in ${{ matrix.project-name }}@${{ matrix.project-version }}"
 
       - name: Upload audit report
         if: always()
@@ -150,4 +151,3 @@ jobs:
           name: npm-audit-report-${{ matrix.project-version }}
           path: audit_report_${{ matrix.project-version }}.json
           retention-days: 30
-
