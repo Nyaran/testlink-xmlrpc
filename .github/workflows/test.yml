@@ -23,7 +23,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-        node-version: [20, 22, 24, 25]
+        node-version: [22, 24, 26]
         architecture:
           - x64
     name: Node ${{ matrix.node-version }} - ${{ matrix.architecture }} on ${{ matrix.os }}
@@ -51,12 +51,14 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: ${{ matrix.os }}_${{ matrix.architecture }}_node${{ matrix.node-version }},unit
+          report_type: coverage
           directory: ./reports/coverage/
 
       - name: Upload test results to Codecov
         if: ${{ !cancelled() }}
-        uses: codecov/test-results-action@v1
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: ${{ matrix.os }}_${{ matrix.architecture }}_node${{ matrix.node-version }},unit
-          file: ./reports/junit.xml
+          report_type: test_results
+          files: ./reports/xunit.xml
