@@ -14,13 +14,14 @@ jobs:
 
     strategy:
       matrix:
-        project-version: ['latest']
-        project-name: 'testlink-xmlrpc'
         # Add or remove versions as needed. Examples:
         # 'latest'       - the most recent version
         # '2.5.1'        - specific version
         # '2.x'          - latest in 2.x range
         # '^2.5.0'       - caret (compatible) version
+        project-version: ['latest']
+        project-name: ['testlink-xmlrpc']
+
 
     steps:
       - name: Set up Node.js
