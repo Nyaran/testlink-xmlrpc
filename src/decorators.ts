@@ -1,12 +1,14 @@
+import type TestLink from './testlink.js';
+
 type MandatoryFieldArg = string[] | Record<string, string[]>[]
 type MandatoryFieldArgDual = MandatoryFieldArg | (string | MandatoryFieldArg)[]
 
 export function MandatoryFields(mandatoryFields: MandatoryFieldArgDual) {
 	//eslint-disable-next-line @typescript-eslint/no-explicit-any
 	return function actualDecorator(originalMethod: any, _: ClassMethodDecoratorContext) {
-		return function replacementMethod(options: any) { //eslint-disable-line @typescript-eslint/no-explicit-any
+		return function replacementMethod(this: TestLink, options: any): Promise<any> { //eslint-disable-line @typescript-eslint/no-explicit-any
 			_checkMandatoryFields(options as Record<string, string>, mandatoryFields);
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-explicit-any
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			return (originalMethod as (o: any) => Promise<unknown>).call(this, options);
 		};
 	};
